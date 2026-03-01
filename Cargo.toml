@@ -1,0 +1,3 @@
+
+[workspace]
+members = ["executable", "library", "library-l"]
