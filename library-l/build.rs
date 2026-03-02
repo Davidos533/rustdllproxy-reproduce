@@ -11,11 +11,13 @@ fn main() {
         .unwrap()
         .join("target")
         .join(target)
-        .join(profile)
-        .join("library.dll");
+        .join(profile);
 
-    match fs::remove_file(&lib_path) {
-        Ok(_) => println!("Dleted: {:?}", lib_path),
-        Err(e) => eprintln!("Delete failed {:?}: {}", lib_path, e),
+    let old_name = lib_path.join("library.dll");
+    let new_name = lib_path.join("library_.dll");
+
+    match fs::rename(&old_name, &new_name) {
+        Ok(_) => println!("Renamed: {:?}", new_name),
+        Err(e) => eprintln!("Failed rename: {}", e),
     }
 }
